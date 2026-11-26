@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>分形地形实验室 · 三维地形生成与可视化</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="gl"></canvas>
+    <div class="vignette"></div>
+
+    <header class="brand">
+      <div class="brand-mark">F</div>
+      <div class="brand-copy">
+        <h1>分形地形实验室</h1>
+        <p>FRACTAL TERRAIN / WEBGL2</p>
+      </div>
+      <div class="brand-line"></div>
+      <span class="brand-index">NO. 01</span>
+    </header>
+
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+        <span>地形控制台</span>
+        <span class="live"><i></i>实时</span>
+      </div>
+
+      <section class="group">
+        <h2><span>01</span> 生成参数</h2>
+        <div class="seed-row">
+          <label for="seed">随机种子</label>
+          <div class="seed-input">
+            <input id="seed" type="text" inputmode="numeric" value="20261102" spellcheck="false" />
+            <button id="randomSeed" class="icon-btn" title="随机种子" aria-label="随机种子">↻</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="algorithm">分形算法</label>
+          <select id="algorithm">
+            <option value="hybrid" selected>混合分形（推荐）</option>
+            <option value="diamond">菱形—正方形</option>
+            <option value="fbm">Perlin fBm</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="resolution">网格分辨率</label>
+          <select id="resolution">
+            <option value="129">128 × 128</option>
+            <option value="257" selected>256 × 256</option>
+            <option value="513">512 × 512</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2><span>02</span> 分形细节</h2>
+        <div class="slider-row">
+          <label for="octaves">迭代层数 <em>octaves</em></label>
+          <output id="octavesValue">6</output>
+        </div>
+        <input id="octaves" type="range" min="3" max="8" step="1" value="6" />
+        <div class="slider-row">
+          <label for="persistence">持续度 <em>persistence</em></label>
+          <output id="persistenceValue">0.51</output>
+        </div>
+        <input id="persistence" type="range" min="0.30" max="0.72" step="0.01" value="0.51" />
+        <div class="slider-row">
+          <label for="lacunarity">间隙度 <em>lacunarity</em></label>
+          <output id="lacunarityValue">2.03</output>
+        </div>
+        <input id="lacunarity" type="range" min="1.60" max="2.80" step="0.01" value="2.03" />
+        <div class="slider-row">
+          <label for="roughness">粗糙度 <em>roughness</em></label>
+          <output id="roughnessValue">0.56</output>
+        </div>
+        <input id="roughness" type="range" min="0.42" max="0.72" step="0.01" value="0.56" />
+      </section>
+
+      <section class="group">
+        <h2><span>03</span> 地形形态</h2>
+        <div class="slider-row">
+          <label for="heightScale">高程缩放</label>
+          <output id="heightScaleValue">17</output>
+        </div>
+        <input id="heightScale" type="range" min="8" max="30" step="1" value="17" />
+        <div class="slider-row">
+          <label for="waterLevel">水位高度</label>
+          <output id="waterLevelValue">0.26</output>
+        </div>
+        <input id="waterLevel" type="range" min="0.08" max="0.42" step="0.01" value="0.255" />
+      </section>
+
+      <section class="group compact">
+        <h2><span>04</span> 显示与光照</h2>
+        <label class="toggle-row">
+          <span>线框叠加</span>
+          <input id="wireframe" type="checkbox" />
+          <i class="switch"></i>
+        </label>
+        <label class="toggle-row">
+          <span>等高线</span>
+          <input id="contour" type="checkbox" />
+          <i class="switch"></i>
+        </label>
+        <label class="toggle-row">
+          <span>自动环绕</span>
+          <input id="autoRotate" type="checkbox" checked />
+          <i class="switch"></i>
+        </label>
+        <div class="light-row" id="lightRow">
+          <button data-light="dawn" class="active">晨光</button>
+          <button data-light="noon">正午</button>
+          <button data-light="dusk">黄昏</button>
+        </div>
+      </section>
+
+      <div class="panel-actions">
+        <button id="regenerate" class="primary">重新生成</button>
+        <button id="download" class="ghost" title="保存当前视图">截图</button>
+      </div>
+    </aside>
+
+    <div class="minimap-box">
+      <div class="minimap-head"><span>高度图</span><span>HEIGHTMAP</span></div>
+      <div class="minimap-frame">
+        <canvas id="minimap" width="220" height="220"></canvas>
+        <div class="minimap-n">N</div>
+      </div>
+      <div class="minimap-foot"><span id="waterCoverage">水域 00.0%</span><span>100 × 100</span></div>
+    </div>
+
+    <div class="telemetry">
+      <div class="telemetry-title">RENDER TELEMETRY</div>
+      <div class="stat"><span>帧率</span><strong id="fps">--</strong><em>FPS</em></div>
+      <div class="stat"><span>三角面</span><strong id="triangles">--</strong><em>TRI</em></div>
+      <div class="stat"><span>生成耗时</span><strong id="generateTime">--</strong><em>MS</em></div>
+      <div class="stat"><span>顶点数</span><strong id="vertices">--</strong><em>VTX</em></div>
+    </div>
+
+    <div class="view-presets" id="viewPresets">
+      <button data-view="overview" class="active">全景</button>
+      <button data-view="close">近景</button>
+      <button data-view="water">水面</button>
+      <button data-view="top">俯视</button>
+    </div>
+
+    <div class="hint">拖拽旋转 · 右键平移 · 滚轮缩放</div>
+
+    <div class="loading" id="loading">
+      <div class="loading-mark"></div>
+      <p>正在生成分形高度场</p>
+      <span id="loadingDetail">256 × 256 GRID</span>
+    </div>
+
+    <div class="error" id="error" hidden>
+      <h2>初始化失败</h2>
+      <p id="errorText"></p>
+    </div>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "fractal-terrain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
