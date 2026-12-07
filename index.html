@@ -8,27 +8,35 @@
 </head>
 <body>
   <main id="app">
-    <canvas id="gl"></canvas>
-    <div class="vignette"></div>
 
     <header class="brand">
-      <div class="brand-mark">F</div>
+      <div class="brand-mark" aria-hidden="true">△</div>
       <div class="brand-copy">
         <h1>分形地形实验室</h1>
-        <p>FRACTAL TERRAIN / WEBGL2</p>
+        <p>三维高度场与分形噪声实验</p>
       </div>
-      <div class="brand-line"></div>
-      <span class="brand-index">NO. 01</span>
     </header>
+
+    <section class="terrain-stage" aria-label="三维地形视图">
+      <div class="terrain-stage-head"><h2>三维地形</h2><span>拖动旋转 · 滚轮缩放</span></div>
+      <canvas id="gl" aria-label="当前地形模型"></canvas>
+    <div class="view-presets" id="viewPresets" role="group" aria-label="地形观察视角">
+      <button data-view="overview" class="active">全景</button>
+      <button data-view="close">近景</button>
+      <button data-view="water">水面</button>
+      <button data-view="top">俯视</button>
+    </div>
+
+
+    </section>
 
     <aside class="panel" id="panel">
       <div class="panel-head">
-        <span>地形控制台</span>
-        <span class="live"><i></i>实时</span>
+        <span>生成参数</span>
       </div>
 
       <section class="group">
-        <h2><span>01</span> 生成参数</h2>
+        <h2>基础设置</h2>
         <div class="seed-row">
           <label for="seed">随机种子</label>
           <div class="seed-input">
@@ -55,7 +63,7 @@
       </section>
 
       <section class="group">
-        <h2><span>02</span> 分形细节</h2>
+        <h2>噪声细节</h2>
         <div class="slider-row">
           <label for="octaves">迭代层数 <em>octaves</em></label>
           <output id="octavesValue">6</output>
@@ -79,7 +87,7 @@
       </section>
 
       <section class="group">
-        <h2><span>03</span> 地形形态</h2>
+        <h2>高程与水位</h2>
         <div class="slider-row">
           <label for="heightScale">高程缩放</label>
           <output id="heightScaleValue">17</output>
@@ -93,7 +101,7 @@
       </section>
 
       <section class="group compact">
-        <h2><span>04</span> 显示与光照</h2>
+        <h2>显示与光照</h2>
         <label class="toggle-row">
           <span>线框叠加</span>
           <input id="wireframe" type="checkbox" />
@@ -122,31 +130,25 @@
       </div>
     </aside>
 
+    <aside class="terrain-inspector" aria-label="高度图与渲染指标">
     <div class="minimap-box">
-      <div class="minimap-head"><span>高度图</span><span>HEIGHTMAP</span></div>
+      <div class="minimap-head"><span>高度图</span></div>
       <div class="minimap-frame">
         <canvas id="minimap" width="220" height="220"></canvas>
         <div class="minimap-n">N</div>
       </div>
-      <div class="minimap-foot"><span id="waterCoverage">水域 00.0%</span><span>100 × 100</span></div>
+      <div class="minimap-foot"><span id="waterCoverage">水域 00.0%</span></div>
     </div>
 
     <div class="telemetry">
-      <div class="telemetry-title">RENDER TELEMETRY</div>
+      <div class="telemetry-title">渲染数据</div>
       <div class="stat"><span>帧率</span><strong id="fps">--</strong><em>FPS</em></div>
       <div class="stat"><span>三角面</span><strong id="triangles">--</strong><em>TRI</em></div>
       <div class="stat"><span>生成耗时</span><strong id="generateTime">--</strong><em>MS</em></div>
       <div class="stat"><span>顶点数</span><strong id="vertices">--</strong><em>VTX</em></div>
     </div>
 
-    <div class="view-presets" id="viewPresets">
-      <button data-view="overview" class="active">全景</button>
-      <button data-view="close">近景</button>
-      <button data-view="water">水面</button>
-      <button data-view="top">俯视</button>
-    </div>
-
-    <div class="hint">拖拽旋转 · 右键平移 · 滚轮缩放</div>
+    </aside>
 
     <div class="loading" id="loading">
       <div class="loading-mark"></div>

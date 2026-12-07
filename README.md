@@ -4,17 +4,41 @@
 
 ## 系统截图
 
-**三维地形总览**
+**三维地形与高度图**
 
-![三维地形总览](docs/screenshots/fractal-terrain-overview.jpg)
+同屏查看地形、噪声参数、高度图和网格统计。
 
-**地形网格近景**
+![三维地形与高度图](docs/screenshots/workspace-overview.webp)
 
-![地形网格近景](docs/screenshots/fractal-terrain-wireframe.jpg)
+**俯视与等高线**
 
-**等高线模式**
+结合俯视角度和等高线识别山脊、谷底与水域。
 
-![等高线模式](docs/screenshots/fractal-terrain-contour.jpg)
+![俯视与等高线](docs/screenshots/workspace-contours.webp)
+
+**近景线框**
+
+检查三角网格在山脊、陡坡等区域的细节。
+
+![近景线框](docs/screenshots/workspace-wireframe.webp)
+
+**Perlin fBm 与黄昏光照**
+
+换用 fBm 算法，并从水面观察不同光照下的地形。
+
+![Perlin fBm 与黄昏光照](docs/screenshots/workspace-dusk.webp)
+
+**菱形—正方形地形**
+
+配置另一套生成算法，比对俯视纹理和轮廓。
+
+![菱形—正方形地形](docs/screenshots/workspace-diamond.webp)
+
+**手机端地形视图**
+
+窄屏依次显示三维画面、控制参数、高度图与渲染指标。
+
+![手机端地形视图](docs/screenshots/workspace-mobile.webp)
 
 ## 运行
 

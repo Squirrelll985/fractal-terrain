@@ -165,9 +165,10 @@ const ui = new TerrainUI(state, handlers);
 ui.sync(state);
 
 function resize() {
-  renderer.resize(window.innerWidth, window.innerHeight, Math.min(window.devicePixelRatio || 1, 2));
+  renderer.resize(canvas.clientWidth, canvas.clientHeight, Math.min(window.devicePixelRatio || 1, 2));
 }
 window.addEventListener('resize', resize);
+new ResizeObserver(resize).observe(canvas);
 resize();
 rebuild();
 
